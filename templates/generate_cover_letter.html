@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Cover Letter - AI Resume Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-pen-fancy me-2"></i>Generate AI Cover Letter
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-robot fa-4x text-success mb-3"></i>
+                        <h5>AI-Powered Cover Letter Generation</h5>
+                        <p class="text-muted">Create personalized cover letters tailored to specific job descriptions</p>
+                    </div>
+
+                    <form method="POST" novalidate>
+                        <div class="mb-4">
+                            <label for="job_description" class="form-label">Job Description</label>
+                            <textarea class="form-control" id="job_description" name="job_description"
+                                      rows="8" placeholder="Paste the job description here..." required></textarea>
+                            <div class="form-text">
+                                Paste the complete job description for the best results.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="resume_id" class="form-label">Select Your Resume (Optional)</label>
+                            <select class="form-select" id="resume_id" name="resume_id">
+                                <option value="">Use generic template</option>
+                                {% for resume in resumes %}
+                                <option value="{{ resume.id }}">{{ resume.original_filename }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">
+                                Select a resume to personalize the cover letter with your experience.
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-magic me-2"></i>Generate Cover Letter
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <i class="fas fa-brain fa-2x text-primary mb-2"></i>
+                            <h6>AI Analysis</h6>
+                            <small class="text-muted">Analyzes job requirements</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-user-tie fa-2x text-info mb-2"></i>
+                            <h6>Personalization</h6>
+                            <small class="text-muted">Tailored to your experience</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                            <h6>ATS-Friendly</h6>
+                            <small class="text-muted">Optimized for applicant tracking systems</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

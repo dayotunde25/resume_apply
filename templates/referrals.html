@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Referrals - AI Resume Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h2">
+                <i class="fas fa-users me-2"></i>Referral Program
+            </h1>
+            <p class="text-muted">Invite friends and earn free premium months!</p>
+        </div>
+    </div>
+
+    <!-- Referral Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Successful Referrals
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ successful_referrals }}/5</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-trophy fa-2x text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Referrals
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ referrals|length }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Free Months Earned
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ successful_referrals }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-alt fa-2x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Link -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="mb-0">Your Referral Link</h6>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="referralLink" value="{{ referral_link }}" readonly>
+                        <button class="btn btn-outline-primary" type="button" onclick="copyReferralLink()">
+                            <i class="fas fa-copy me-1"></i>Copy
+                        </button>
+                    </div>
+                    <small class="text-muted mt-2 d-block">
+                        Share this link with friends. When they sign up and become active users, you'll earn a free premium month!
+                    </small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-share-alt fa-3x text-primary mb-3"></i>
+                    <h6>Share Your Link</h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnWhatsApp()">
+                            <i class="fab fa-whatsapp me-1"></i>WhatsApp
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnTwitter()">
+                            <i class="fab fa-twitter me-1"></i>Twitter
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareOnFacebook()">
+                            <i class="fab fa-facebook me-1"></i>Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="mb-0">How It Works</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">1</span>
+                                </div>
+                            </div>
+                            <h6>Share Your Link</h6>
+                            <small class="text-muted">Send your unique referral link to friends</small>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">2</span>
+                                </div>
+                            </div>
+                            <h6>They Sign Up</h6>
+                            <small class="text-muted">Friends create accounts using your link</small>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">3</span>
+                                </div>
+                            </div>
+                            <h6>They Become Active</h6>
+                            <small class="text-muted">Friends upload CVs and use the platform</small>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">4</span>
+                                </div>
+                            </div>
+                            <h6>You Earn Rewards</h6>
+                            <small class="text-muted">Get 1 free premium month per successful referral</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral History -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="mb-0">Your Referrals</h6>
+                </div>
+                <div class="card-body">
+                    {% if referrals %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Referred Date</th>
+                                        <th>Reward Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for referral in referrals %}
+                                    <tr>
+                                        <td>{{ referral.referred_email }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if referral.status == 'rewarded' else 'warning' if referral.status == 'registered' else 'secondary' }}">
+                                                {{ referral.status.title() }}
+                                            </span>
+                                        </td>
+                                        <td>{{ referral.created_at.strftime('%b %d, %Y') }}</td>
+                                        <td>
+                                            {% if referral.rewarded_at %}
+                                                {{ referral.rewarded_at.strftime('%b %d, %Y') }}
+                                            {% else %}
+                                                <span class="text-muted">-</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No referrals yet</h5>
+                            <p class="text-muted">Share your referral link to start earning rewards!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function copyReferralLink() {
+    const linkInput = document.getElementById('referralLink');
+    linkInput.select();
+    document.execCommand('copy');
+
+    // Show feedback
+    const btn = event.target.closest('button');
+    const originalHTML = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+    btn.classList.remove('btn-outline-primary');
+    btn.classList.add('btn-success');
+
+    setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('btn-success');
+        btn.classList.add('btn-outline-primary');
+    }, 2000);
+}
+
+function shareOnWhatsApp() {
+    const link = document.getElementById('referralLink').value;
+    const text = encodeURIComponent(`Check out AI Resume Assistant! Use my referral link to get started: ${link}`);
+    window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+
+function shareOnTwitter() {
+    const link = document.getElementById('referralLink').value;
+    const text = encodeURIComponent(`Transform your resume with AI! Join using my referral link: ${link}`);
+    window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
+function shareOnFacebook() {
+    const link = document.getElementById('referralLink').value;
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`, '_blank');
+}
+</script>
+{% endblock %}

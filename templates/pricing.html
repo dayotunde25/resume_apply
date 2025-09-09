@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - AI Resume Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h1 class="display-4 fw-bold">Choose Your Plan</h1>
+            <p class="lead text-muted">Unlock premium features to accelerate your job search</p>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- Free Plan -->
+        <div class="col-md-4">
+            <div class="card h-100 border">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <h4 class="card-title">Free</h4>
+                        <div class="display-4 fw-bold text-primary">₦0</div>
+                        <small class="text-muted">Forever</small>
+                    </div>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>1 CV Upload</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>1 Cover Letter Generation</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited Job Tracking</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Basic Dashboard</li>
+                        <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>ATS Optimization</li>
+                        <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Priority Support</li>
+                        <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Advanced Analytics</li>
+                    </ul>
+
+                    <div class="d-grid">
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary">
+                            Get Started Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="col-md-4">
+            <div class="card h-100 border-primary shadow-lg position-relative">
+                <div class="position-absolute top-0 start-50 translate-middle">
+                    <span class="badge bg-primary px-3 py-2">Most Popular</span>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <h4 class="card-title">Premium</h4>
+                        <div class="display-4 fw-bold text-primary">₦2,000</div>
+                        <small class="text-muted">per month</small>
+                        <div class="mt-2">
+                            <small class="text-success fw-bold">or $15/month</small>
+                        </div>
+                    </div>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited CV Uploads</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited Cover Letters</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited Job Tracking</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Advanced Dashboard</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>ATS Optimization</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Priority Support</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Advanced Analytics</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Resume Templates</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Interview Preparation</li>
+                    </ul>
+
+                    <div class="d-grid">
+                        {% if current_user.is_authenticated() %}
+                            {% if current_user.is_premium() %}
+                                <button class="btn btn-success" disabled>
+                                    <i class="fas fa-check me-2"></i>Current Plan
+                                </button>
+                            {% else %}
+                                <button class="btn btn-primary" onclick="initiatePayment()">
+                                    <i class="fas fa-credit-card me-2"></i>Upgrade Now
+                                </button>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                                <i class="fas fa-rocket me-2"></i>Start Premium Trial
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="col-md-4">
+            <div class="card h-100 border">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <h4 class="card-title">Enterprise</h4>
+                        <div class="display-4 fw-bold text-primary">Custom</div>
+                        <small class="text-muted">Contact for pricing</small>
+                    </div>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Everything in Premium</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Team Collaboration</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom Branding</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Dedicated Support</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>API Access</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Advanced Reporting</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>White-label Solution</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom Integrations</li>
+                    </ul>
+
+                    <div class="d-grid">
+                        <a href="mailto:enterprise@resumeassistant.com" class="btn btn-outline-secondary">
+                            <i class="fas fa-envelope me-2"></i>Contact Sales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+            <div class="accordion" id="pricingAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Can I cancel my subscription anytime?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pricingAccordion">
+                        <div class="accordion-body">
+                            Yes, you can cancel your subscription at any time. You'll continue to have access to premium features until the end of your billing period.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            What payment methods do you accept?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pricingAccordion">
+                        <div class="accordion-body">
+                            We accept payments through Paystack, Flutterwave, and Stripe, supporting various payment methods including cards, bank transfers, and mobile money.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Is there a free trial for premium features?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pricingAccordion">
+                        <div class="accordion-body">
+                            Yes! You can try premium features for 7 days free when you sign up. No credit card required for the trial period.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Can I change plans anytime?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pricingAccordion">
+                        <div class="accordion-body">
+                            Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate the billing accordingly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function initiatePayment() {
+    // This would integrate with your payment gateway
+    alert('Payment integration would be implemented here');
+}
+</script>
+{% endblock %}

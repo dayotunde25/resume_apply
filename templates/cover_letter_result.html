@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cover Letter - AI Resume Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i>Your AI-Generated Cover Letter
+                    </h4>
+                    <div>
+                        <button class="btn btn-outline-primary btn-sm me-2" onclick="copyToClipboard()">
+                            <i class="fas fa-copy me-1"></i>Copy
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" onclick="downloadAsText()">
+                            <i class="fas fa-download me-1"></i>Download
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Your cover letter has been generated successfully! You can copy it or download it for use.
+                    </div>
+
+                    <div class="cover-letter-content border p-4 bg-light" id="coverLetterContent">
+                        <pre style="white-space: pre-wrap; font-family: 'Times New Roman', serif; line-height: 1.6;">{{ cover_letter }}</pre>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Tips for Using Your Cover Letter:</h6>
+                            <ul class="small">
+                                <li>Customize the company name and hiring manager's name if known</li>
+                                <li>Review and personalize any generic sections</li>
+                                <li>Ensure all contact information is accurate</li>
+                                <li>Save as PDF for professional applications</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Next Steps:</h6>
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('main.job_tracker') }}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Add to Job Tracker
+                                </a>
+                                <a href="{{ url_for('main.generate_cover_letter') }}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-redo me-1"></i>Generate Another
+                                </a>
+                                <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-home me-1"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function copyToClipboard() {
+    const content = document.getElementById('coverLetterContent').innerText;
+    navigator.clipboard.writeText(content).then(function() {
+        // Show success message
+        const btn = event.target.closest('button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-success');
+
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-primary');
+        }, 2000);
+    });
+}
+
+function downloadAsText() {
+    const content = document.getElementById('coverLetterContent').innerText;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cover_letter.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+</script>
+{% endblock %}
